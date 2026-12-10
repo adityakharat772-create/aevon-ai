@@ -1,0 +1,5 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { requireOrganization } from "@/lib/auth";
+import { agents } from "@/lib/agents";
+export default async function AgentsPage(){try{await requireOrganization()}catch{redirect("/login")}return <main className="shell"><header className="top"><Link className="brand" href="/dashboard"><span className="mark">A</span>AEVON AI</Link><Link className="pill" href="/dashboard">← Dashboard</Link></header><div className="hero"><div><div className="eyebrow">Your AI workforce</div><h1>AI employees</h1><p className="sub">Choose a specialist, describe the task and review its work before taking action.</p></div><span className="pill">6 assistants</span></div><div className="grid">{agents.map(agent=><article className="card side" key={agent.id}><div className="ico">{agent.icon}</div><div className="eyebrow">{agent.category}</div><h2 className="section-title">{agent.name}</h2><p className="muted">{agent.description}</p><Link className="btn" href={`/agents/${agent.id}`}>Open assistant →</Link></article>)}</div></main>}
