@@ -11,11 +11,17 @@ const capabilities = [
   ["◇", "Human control", "Keep people in charge of decisions and external actions."],
 ];
 export default async function Home() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (user) {
-    const { data: membership } = await supabase.from("memberships").select("organization_id").eq("user_id", user.id).limit(1).maybeSingle();
-    redirect(membership ? "/dashboard" : "/onboarding");
+  const hasSupabaseConfig = Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
+  if (hasSupabaseConfig) {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user) {
+      const { data: membership } = await supabase.from("memberships").select("organization_id").eq("user_id", user.id).limit(1).maybeSingle();
+      redirect(membership ? "/dashboard" : "/onboarding");
+    }
   }
   return <main className="marketing-shell">
     <header className="marketing-nav">
