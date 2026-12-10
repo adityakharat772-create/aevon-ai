@@ -1,0 +1,5 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { requireOrganization } from "@/lib/auth";
+import WorkflowManager from "./workflow-manager";
+export default async function WorkflowsPage(){let ctx;try{ctx=await requireOrganization()}catch{redirect("/login")}const {supabase,organizationId}=ctx;const {data,error}=await supabase.from("workflows").select("id,name,description,status,created_at").eq("organization_id",organizationId).order("created_at",{ascending:false});return <main className="shell"><header className="top"><Link className="brand" href="/dashboard"><span className="mark">A</span>AEVON AI</Link><Link className="pill" href="/dashboard">← Dashboard</Link></header><div className="hero"><div><div className="eyebrow">Business automation</div><h1>Workflows</h1><p className="sub">Save repeatable processes for your team. New workflows start as drafts; activate them only after reviewing their steps.</p></div></div>{error?<div className="notice">Could not load workflows. Please refresh or try again.</div>:<WorkflowManager initialWorkflows={data||[]}/>}</main>}
