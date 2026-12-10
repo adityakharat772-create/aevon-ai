@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 90" fill="none">
+ <defs><linearGradient id="g" x1="0" y1="0" x2="420" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset=".55" stop-color="#168BFF"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+ <path d="M12 65 37 16c4-8 15-8 19 0l25 49H62L44 33 27 65H12Z" fill="url(#g)"/><path d="M8 57c16 7 43 2 77-17" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/><path d="m82 9 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z" fill="#22D3EE"/>
+ <text x="105" y="59" fill="#F5F8FF" font-family="Arial,sans-serif" font-size="48" font-weight="700" letter-spacing="2">AEVON</text><text x="296" y="59" fill="url(#g)" font-family="Arial,sans-serif" font-size="48" font-weight="700" letter-spacing="1">AI</text>
+</svg>

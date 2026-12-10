@@ -1,0 +1,4 @@
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import OnboardingForm from "./form";
+export default async function Onboarding(){const sb=await createClient();const {data:{user}}=await sb.auth.getUser();if(!user)redirect("/login");const {data:m}=await sb.from("memberships").select("organization_id").eq("user_id",user.id).limit(1).maybeSingle();if(m)redirect("/dashboard");return <main className="shell auth"><section className="card authbox"><div className="brand"><span className="mark">A</span>AEVON AI</div><h1 style={{fontFamily:"Manrope"}}>Set up your business</h1><p className="muted">Create your secure workspace. Your data will be isolated from other businesses.</p><OnboardingForm/></section></main>}

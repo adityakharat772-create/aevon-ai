@@ -1,0 +1,3 @@
+"use client";
+import {useState} from "react";
+export default function CheckoutButton({plan}:{plan:string}){const [busy,setBusy]=useState(false);const [msg,setMsg]=useState("");async function go(){setBusy(true);setMsg("");const r=await fetch("/api/stripe/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({plan})});const d=await r.json();setBusy(false);if(!r.ok)setMsg(d.error||"Checkout unavailable");else location.href=d.url;}return <div style={{marginTop:20}}><button className="btn" disabled={busy} onClick={go}>{busy?"Preparing…":"Choose plan"}</button>{msg&&<p className="error">{msg}</p>}</div>}
