@@ -27,14 +27,14 @@ A branded, multi-tenant SaaS application starter for AEVON AI. The app includes 
 
 - Next.js 15 App Router + TypeScript + React 19
 - Supabase Auth + PostgreSQL + Row Level Security
-- OpenAI Responses API
+- Google Gemini API (server-side REST integration)
 - Stripe Checkout + webhooks
 
 ## Run locally
 
 Requirements: Node.js 20.9+ and npm.
 
-1. Create a Supabase project, an OpenAI API key and (for paid plans) a Stripe account.
+1. Create a Supabase project and a Gemini API key from Google AI Studio. Create a Stripe account only if enabling paid plans.
 2. In Supabase SQL Editor, run `supabase/schema.sql`.
 3. In Supabase Auth settings, set Site URL to `http://localhost:3000` and allow `http://localhost:3000/auth/callback`.
 4. Copy `.env.example` to `.env.local` and fill in your own values. Never commit `.env.local`.
@@ -49,7 +49,7 @@ Requirements: Node.js 20.9+ and npm.
 
 ## Environment variables
 
-See `.env.example`. Required for the main product: Supabase URL, anon key, service role key and OpenAI API key. Stripe variables and recurring Price IDs are required only when enabling subscriptions. Keep all secret keys server-side.
+See `.env.example`. Required for the main product: Supabase URL, anon key, service role key and Gemini API key. Stripe variables and recurring Price IDs are required only when enabling subscriptions. Keep all secret keys server-side.
 
 ## Stripe setup
 
@@ -76,7 +76,7 @@ Recommended URLs: `aevon.ai` (marketing site), `app.aevon.ai` (future dedicated 
 ## Before public launch
 
 - [ ] Register `aevon.ai` and enable registrar account security, domain lock and auto-renew.
-- [ ] Configure production Supabase, OpenAI and Stripe accounts/secrets.
+- [ ] Configure production Supabase, Gemini and Stripe accounts/secrets.
 - [ ] Add rate limits, usage quotas and abuse controls to AI endpoints.
 - [ ] Add external integrations with OAuth consent, encrypted token storage and revocation.
 - [ ] Build background workflow execution with retries, dead-letter handling and human approval gates.
