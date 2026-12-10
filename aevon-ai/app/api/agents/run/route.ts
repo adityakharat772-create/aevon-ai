@@ -31,7 +31,7 @@ export async function POST(req: Request) {
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : "Execution failed";
-    const status = message === "UNAUTHORIZED" ? 401 : message.includes("OPENAI_API_KEY") ? 503 : 400;
+    const status = message === "UNAUTHORIZED" ? 401 : message.includes("GEMINI_API_KEY") ? 503 : 400;
     return NextResponse.json({ error: message }, { status });
   }
 }
