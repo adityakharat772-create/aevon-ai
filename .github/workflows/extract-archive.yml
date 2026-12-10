@@ -1,0 +1,26 @@
+name: Extract AEVON AI project archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Extract project archive
+        run: |
+          test -f aevon-ai-global-saas.zip
+          mkdir -p extracted
+          unzip -o aevon-ai-global-saas.zip -d extracted
+          find extracted -mindepth 1 -maxdepth 1 -type d -print -quit | grep -q . && cp -a extracted/.[!.]* extracted/* . 2>/dev/null || cp -a extracted/. .
+          rm -rf extracted
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract AEVON AI SaaS project files" || echo "No changes to commit"
+          git push
