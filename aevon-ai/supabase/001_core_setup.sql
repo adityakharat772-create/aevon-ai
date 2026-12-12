@@ -79,3 +79,15 @@ drop policy if exists "members read managed requests" on public.managed_requests
 create policy "members read managed requests" on public.managed_requests for select to authenticated using(public.is_org_member(organization_id));
 drop policy if exists "members create managed requests" on public.managed_requests;
 create policy "members create managed requests" on public.managed_requests for insert to authenticated with check(public.is_org_member(organization_id) and created_by=auth.uid());
+
+
+-- Supabase table privileges are separate from RLS policies. These grants
+-- allow authenticated clients to reach the tables; RLS still restricts rows.
+grant usage on schema public to authenticated;
+grant select on public.organizations, public.memberships, public.agent_runs, public.workflows, public.managed_requests to authenticated;
+grant update on public.organizations to authenticated;
+grant insert, update on public.agent_runs to authenticated;
+grant insert, update, delete on public.workflows to authenticated;
+grant insert on public.managed_requests to authenticated;
+grant execute on function public.is_org_member(uuid) to authenticated;
+grant execute on function public.create_organization(text,text,text) to authenticated;
