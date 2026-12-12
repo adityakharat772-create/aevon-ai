@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireOrganization } from "@/lib/auth";
 import { agents } from "@/lib/agents";
-export default async function Dashboard(){let ctx;try{ctx=await requireOrganization()}catch{redirect("/login")}const {supabase,user,membership,organizationId}=ctx;
+export default async function Dashboard(){let ctx;try{ctx=await requireOrganization()}catch(error){const message=error instanceof Error?error.message:"";if(message==="UNAUTHORIZED")redirect("/login");if(message==="ORGANIZATION_REQUIRED")redirect("/onboarding");return <main className="shell auth"><section className="card authbox"><div className="brand"><span className="mark">A</span>AEVON AI</div><h1 style={{fontFamily:"Manrope"}}>We couldn't load your workspace</h1><p className="muted">Your account is still signed in. We couldn't verify workspace access, so we haven't signed you out or sent you back to login.</p><p className="error">{message||"Unexpected workspace error"}</p><div className="actions"><Link className="btn" href="/dashboard">Try again</Link><Link className="btn secondary" href="/onboarding">Workspace setup</Link></div></section></main>}const {supabase,user,membership,organizationId}=ctx;
 const [{data:org},{data:runs},{data:workflows}]=await Promise.all([
 supabase.from("organizations").select("*").eq("id",organizationId).single(),
 supabase.from("agent_runs").select("id,agent_id,status,created_at,task").eq("organization_id",organizationId).order("created_at",{ascending:false}).limit(8),
