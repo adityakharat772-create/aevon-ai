@@ -18,36 +18,21 @@ export default function Login() {
     e.preventDefault();
     setBusy(true);
     setMsg("");
-
     const sb = createBrowserClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
     );
-
-    const { data, error } = await sb.auth.signInWithPassword({ email, password });
-    if (error || !data.user) {
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) {
       setBusy(false);
-      setMsg(error?.message || "Could not sign in. Please try again.");
+      setMsg(error.message);
       return;
     }
 
-    // New accounts may not have a workspace membership yet.
-    // Send them to onboarding instead of the dashboard's login redirect.
-    const { data: membership, error: membershipError } = await sb
-      .from("memberships")
-      .select("organization_id")
-      .eq("user_id", data.user.id)
-      .limit(1)
-      .maybeSingle();
-
-    setBusy(false);
-
-    if (membershipError) {
-      setMsg("You are signed in, but we couldn't check your workspace yet. Please refresh and try again.");
-      return;
-    }
-
-    window.location.href = membership ? "/dashboard" : "/onboarding";
+    // Let the server-rendered onboarding page decide whether this user
+    // already has a workspace. Avoid a client-side memberships query here:
+    // RLS/schema errors previously trapped signed-in users on the login page.
+    window.location.replace("/onboarding");
   }
 
   return (
