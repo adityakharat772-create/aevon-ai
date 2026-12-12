@@ -21,3 +21,8 @@ drop policy if exists "members create workflow runs" on public.workflow_runs;
 create policy "members create workflow runs" on public.workflow_runs for insert to authenticated with check(public.is_org_member(organization_id) and user_id=auth.uid());
 drop policy if exists "members update workflow runs" on public.workflow_runs;
 create policy "members update workflow runs" on public.workflow_runs for update to authenticated using(public.is_org_member(organization_id)) with check(public.is_org_member(organization_id));
+
+
+-- Authenticated table privileges; RLS policies above still restrict rows.
+grant usage on schema public to authenticated;
+grant select, insert, update on public.workflow_runs to authenticated;
