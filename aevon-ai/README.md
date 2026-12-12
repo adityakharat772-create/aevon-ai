@@ -34,9 +34,10 @@ No verified paying customers, revenue or live subscription billing are represent
 The current application uses these migration files:
 
 1. `supabase/001_core_setup.sql` — organizations, memberships, agent runs, workflows, managed requests, helper functions and RLS policies.
-2. `supabase/002_workflow_runs.sql` — workflow execution history and RLS policies.
+2. `supabase/002_workflow_runs.sql` — workflow execution history, RLS policies and authenticated-role grants.
+3. `supabase/003_permissions_repair.sql` — safe permissions repair for an existing project showing `permission denied` on `memberships`.
 
-Apply them in order in the Supabase SQL Editor for the project connected to this app. Review the SQL and take a database backup before applying changes to an existing production database. Do not share service-role keys or passwords.
+Apply them in order in the Supabase SQL Editor for the project connected to this app. For an existing project with the reported memberships permission error, run `003_permissions_repair.sql` after the earlier migrations. Review the SQL and take a database backup before applying changes to an existing production database. Do not share service-role keys or passwords.
 
 ## Environment configuration
 
