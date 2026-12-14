@@ -21,7 +21,13 @@ export async function runAgent(agentId: AgentId, task: string, context: string) 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error("GEMINI_API_KEY is not configured on the server");
 
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const configuredModel = process.env.GEMINI_MODEL?.trim();
+  // Gemini 2.5 Flash is no longer available to new projects. Map the old
+  // setting to the supported Flash-Lite model so existing Vercel variables
+  // do not keep breaking all six agents.
+  const model = !configuredModel || configuredModel === "gemini-2.5-flash"
+    ? "gemini-3.5-flash-lite"
+    : configuredModel;
   const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST",
     headers: {
