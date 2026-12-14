@@ -46,7 +46,7 @@ Configure these values in the hosting provider's encrypted environment-variable 
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 - `GEMINI_API_KEY`
-- Optional: `GEMINI_MODEL` (defaults to `gemini-2.5-flash`)
+- Optional: `GEMINI_MODEL` (defaults to `gemini-3.5-flash-lite`; legacy `gemini-2.5-flash` values are mapped to this model)
 - Optional: `NEXT_PUBLIC_APP_URL`
 
 Never commit `.env.local`, service-role keys, API keys, access tokens or customer data. Use separate credentials for development and production.
